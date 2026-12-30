@@ -1,0 +1,20 @@
+# Datos generados: no se versionan (se guardan en Google Drive)
+data/
+log/
+*.db
+*.xlsx
+
+# Credenciales: nunca se suben
+client_secret*.json
+IDCliente*
+*.secret
+rclone.conf
+
+# Logs sueltos
+*.log
+
+# Local
+__pycache__/
+.venv/
+.claude/
+.vscode/

@@ -1,0 +1,466 @@
+{
+  "descripcion": "Bitácora de exclusiones. Una oferta se excluye si su título contiene alguno de estos términos y NO contiene ningún término de interés (config.json > terminos_interes). Agrega aquí los términos nuevos; se aplican en la siguiente ejecución. Los términos se comparan sin tildes y en minúsculas.",
+  "terminos_fuertes": [
+    "registral",
+    "riesgos financier",
+    "riesgos operacional",
+    "renta variable",
+    "inversiones",
+    "inmobiliari",
+    "disciplinari",
+    "contratacion",
+    "contractual",
+    "verificacion",
+    "recaudacion",
+    "relaciones laborales",
+    "cooperativ",
+    "regulacion",
+    "presupuesto",
+    "planeamiento",
+    "gestion territorial",
+    "servicios al ciudadano",
+    "telecomunicacion",
+    "television",
+    "transmision",
+    "multimedia",
+    "radiodifusion",
+    "audiovisual",
+    "electrico",
+    "electronico",
+    "instrumentacion"
+  ],
+  "terminos": [
+    {
+      "termino": "enfermer",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "medic",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "cirujan",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "obstetr",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "odontolog",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "dentist",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "nutricion",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "psicolog",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "tecnologo medico",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "quimico farmac",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "farmac",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "laborator",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "terapeut",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "fisioter",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "asistencial",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "ambulancia",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "biolog",
+      "categoria": "Ciencias biológicas"
+    },
+    {
+      "termino": "bioquim",
+      "categoria": "Ciencias biológicas"
+    },
+    {
+      "termino": "microbiolog",
+      "categoria": "Ciencias biológicas"
+    },
+    {
+      "termino": "audicion",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "forense",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "abogad",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "derecho",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "legal",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "defensor",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "procurador",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "procuraduria",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "conciliador",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "fiscal",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "juez",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "perito",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "notari",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "patrocinio",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "tribunal",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "juridic",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "contad",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "contable",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "contabilidad",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "economist",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "finanzas",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "tesorer",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "cajer",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "presupuest",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "remuneracion",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "tributar",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "docente",
+      "categoria": "Educación"
+    },
+    {
+      "termino": "profesor",
+      "categoria": "Educación"
+    },
+    {
+      "termino": "pedagog",
+      "categoria": "Educación"
+    },
+    {
+      "termino": "secretari",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "asistente administrativo",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "auxiliar administrativo",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "tecnico administrativo",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "asistente social",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "trabajador social",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "comunicador",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "comunicacion",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "chofer",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "conductor",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "sereno",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "vigilante",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "guardian",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "limpieza",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "recoleccion",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "cocin",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "carpinteri",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "agropecuari",
+      "categoria": "Agro e industria"
+    },
+    {
+      "termino": "agrari",
+      "categoria": "Agro e industria"
+    },
+    {
+      "termino": "alimentari",
+      "categoria": "Agro e industria"
+    },
+    {
+      "termino": "textil",
+      "categoria": "Agro e industria"
+    },
+    {
+      "termino": "madera",
+      "categoria": "Agro e industria"
+    },
+    {
+      "termino": "maquinaria",
+      "categoria": "Agro e industria"
+    },
+    {
+      "termino": "auxiliar de salud",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "fiscalizador",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "analista de presupuesto",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "especialista en compensaciones",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "gestor social",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "inspector",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "practicante",
+      "categoria": "Practicantes"
+    },
+    {
+      "termino": "operador de mantenimiento",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "mecanic",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "secretario",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "secretaria",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "auxiliar asistencial",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "tecnico asistencial",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "auxiliar de enfermeria",
+      "categoria": "Salud"
+    },
+    {
+      "termino": "auditor",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "recaudador",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "asesor legal",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "asesor juridico",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "letrad",
+      "categoria": "Derecho"
+    },
+    {
+      "termino": "compensacion",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "planilla",
+      "categoria": "Contabilidad y finanzas"
+    },
+    {
+      "termino": "escalafon",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "promotor social",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "especialista social",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "brigadista",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "supervisor de brigada",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "pasante",
+      "categoria": "Practicantes"
+    },
+    {
+      "termino": "becario",
+      "categoria": "Practicantes"
+    },
+    {
+      "termino": "operador de maquinaria",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "maquinista",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "soldador",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "tornero",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "electromecanic",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "mecanica automotriz",
+      "categoria": "Operativo"
+    },
+    {
+      "termino": "recepcionista",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "asistente de direccion",
+      "categoria": "Administrativo general"
+    },
+    {
+      "termino": "electric",
+      "categoria": "Técnico eléctrico"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "base_url": "https://www.convocatoriasdetrabajo.com",
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ConvocatoriasConsolidado/1.0",
+  "timeout_seconds": 30,
+  "request_delay_seconds": 1.0,
+  "max_pages_per_listing": 100,
+  "dias_descubrimiento": 14,
+  "sitemap": "/sitemap.xml",
+  "seed_pages": [
+    "/buscar-trabajos-en-LIMA-15.html",
+    "/buscar-trabajos-en-AREQUIPA-4.html",
+    "/convocatorias-cas-vigentes.php",
+    "/contrataciones-regimen-276-empleos-estado.php",
+    "/bolsa-trabajo-en-MINISTERIOS-DEL-ESTADO-1.html",
+    "/bolsa-trabajo-en-organismos-reguladores-estado-27.html"
+  ],
+  "category_prefixes": [
+    "buscar-trabajos-en-",
+    "bolsa-trabajo-en-",
+    "convocatorias-",
+    "contrataciones-",
+    "ofertas-de-empleo-"
+  ],
+  "download_documents": true,
+  "output_dir": "data",
+  "db_file": "data/convocatorias.db",
+  "excel_file": "data/convocatorias.xlsx",
+  "terminos_interes": [
+    "sistemas",
+    "informatica",
+    "informatico",
+    "software",
+    "desarrollador",
+    "programador",
+    "tecnologias de la informacion",
+    "tecnologia de la informacion",
+    "computo",
+    "computacion",
+    "base de datos",
+    "redes",
+    "ciberseguridad",
+    "soporte tecnico",
+    "telecomunicaciones",
+    "ciencia de datos",
+    "analista de datos",
+    "infraestructura tecnologica",
+    "ingenieria de sistemas",
+    "ingenieria de software",
+    "ingenieria informatica"
+  ],
+  "exclusiones_file": "exclusiones.json",
+  "formacion_afin": [
+    "ingenieria de sistemas",
+    "ingenieria de software",
+    "ingenieria informatica",
+    "ingenieria de computacion",
+    "ingenieria de redes",
+    "ingenieria de telecomunicaciones",
+    "ciencias de la computacion",
+    "ciencia de la computacion",
+    "computacion",
+    "informatica",
+    "informatico",
+    "sistemas",
+    "software",
+    "telecomunicaciones",
+    "redes",
+    "ciberseguridad",
+    "ciencia de datos",
+    "tecnologias de la informacion"
+  ],
+  "especialidades": [
+    "ingenieria de sistemas",
+    "ingenieria de software",
+    "ingenieria civil",
+    "ingenieria industrial",
+    "ingenieria electronica",
+    "ingenieria electrica",
+    "ingenieria informatica",
+    "ciencias de la computacion",
+    "informatica",
+    "sistemas",
+    "redes",
+    "ciberseguridad",
+    "base de datos",
+    "desarrollo de software",
+    "analisis de datos",
+    "inteligencia artificial",
+    "estadistica",
+    "matematica"
+  ],
+  "instituciones_alias": {
+    "poder judicial": "Poder Judicial",
+    "reniec": "RENIEC",
+    "onpe": "ONPE",
+    "jne": "JNE",
+    "ministerio publico": "Ministerio Público",
+    "defensoria del pueblo": "Defensoría del Pueblo",
+    "minedu": "Ministerio de Educación",
+    "ministerio de educacion": "Ministerio de Educación",
+    "minjus": "Ministerio de Justicia",
+    "mtpe": "Ministerio de Trabajo",
+    "ministerio de trabajo": "Ministerio de Trabajo",
+    "sunarp": "SUNARP",
+    "marina de guerra": "Marina de Guerra del Perú"
+  },
+  "departamentos": [
+    "Amazonas",
+    "Áncash",
+    "Apurímac",
+    "Arequipa",
+    "Ayacucho",
+    "Cajamarca",
+    "Callao",
+    "Cusco",
+    "Huancavelica",
+    "Huánuco",
+    "Ica",
+    "Junín",
+    "La Libertad",
+    "Lambayeque",
+    "Lima",
+    "Loreto",
+    "Madre de Dios",
+    "Moquegua",
+    "Pasco",
+    "Piura",
+    "Puno",
+    "San Martín",
+    "Tacna",
+    "Tumbes",
+    "Ucayali"
+  ],
+  "perfil_terminos": [
+    "bachiller",
+    "titulado",
+    "titulo profesional",
+    "egresado",
+    "tecnico",
+    "estudiante",
+    "licenciad",
+    "colegiatura",
+    "habilitacion",
+    "ingenieria de sistemas",
+    "ingenieria informatica",
+    "ingenieria de software",
+    "computacion",
+    "informatica",
+    "sistemas",
+    "base de datos",
+    "sql",
+    "python",
+    "java",
+    "php",
+    "javascript",
+    "cisco",
+    "linux",
+    "windows server",
+    "redes",
+    "ciberseguridad",
+    "office",
+    "excel",
+    "power bi",
+    "scrum",
+    "certificacion",
+    "diplomado",
+    "especializacion",
+    "maestria",
+    "experiencia"
+  ],
+  "conocimientos_terminos": [
+    "cissp",
+    "ceh",
+    "ethical hacking",
+    "hacking etico",
+    "seguridad informatica",
+    "ciberseguridad",
+    "seguridad de la informacion",
+    "iso 27001",
+    "j2ee",
+    "servidores de aplicaciones",
+    "linux",
+    "unix",
+    "windows server",
+    "servidores",
+    "base de datos",
+    "sql server",
+    "mysql",
+    "postgres",
+    "oracle",
+    "sql",
+    "gestion de proyectos",
+    "analisis y diseno",
+    "sistemas de informacion",
+    "arquitectura de software",
+    "programacion",
+    "java",
+    "python",
+    "php",
+    "javascript",
+    "net",
+    "angular",
+    "react",
+    "itil",
+    "cobit",
+    "scrum",
+    "pmp",
+    "ccna",
+    "cisco",
+    "redes",
+    "virtualizacion",
+    "vmware",
+    "power bi",
+    "excel",
+    "office",
+    "autocad",
+    "sap",
+    "siaf",
+    "siga",
+    "ingles",
+    "ofimatica",
+    "desarrollo de software",
+    "inteligencia artificial",
+    "estadistica"
+  ],
+  "perfiles": [
+    [
+      "\\bjefe|\\bjefa|jefatura",
+      "Jefe"
+    ],
+    [
+      "\\bsupervisor",
+      "Supervisor"
+    ],
+    [
+      "\\bgerente",
+      "Gerente"
+    ],
+    [
+      "\\bdirector",
+      "Director"
+    ],
+    [
+      "\\bcoordinador",
+      "Coordinador"
+    ],
+    [
+      "back ?end",
+      "Programador back end"
+    ],
+    [
+      "front ?end",
+      "Programador front end"
+    ],
+    [
+      "analista programador|analista de desarrollo",
+      "Analista programador"
+    ],
+    [
+      "programador|desarrollador|developer",
+      "Programador"
+    ],
+    [
+      "analista de datos|ciencia de datos|data analyst|data scientist|business intelligence|\\bbi\\b",
+      "Analista de datos"
+    ],
+    [
+      "base de datos|\\bdba\\b",
+      "Administrador de base de datos"
+    ],
+    [
+      "ciberseguridad|seguridad informatica|seguridad de la informacion|ethical hacking|hacking",
+      "Ciberseguridad"
+    ],
+    [
+      "\\bredes\\b|telecomunicaciones",
+      "Administrador de redes"
+    ],
+    [
+      "soporte tecnico|soporte informatico|tecnico informatico|tecnico en computacion|soporte",
+      "Soporte técnico"
+    ],
+    [
+      "administrador de servidores|administrador de sistemas|linux",
+      "Administrador de sistemas"
+    ],
+    [
+      "\\bdisenad|\\bdiseno\\b|\\bux\\b",
+      "Diseñador"
+    ],
+    [
+      "ingeniero de sistemas|ingeniero de software|ingeniero informatico",
+      "Ingeniero de sistemas"
+    ],
+    [
+      "analista de sistemas|analista funcional|analista de tecnologia|analista de informatica|\\banalista\\b",
+      "Analista"
+    ]
+  ],
+  "seleccion": {
+    "dias_antiguedad": 7,
+    "estado": "Vigente",
+    "excluir_tipo_contrato": [
+      "practicante"
+    ],
+    "sectores_excluidos": [
+      "Público",
+      "Público y privado",
+      "Público o privado"
+    ],
+    "departamentos_permitidos": [
+      "Lima"
+    ],
+    "excluir_colegiatura": "Sí"
+  }
+}

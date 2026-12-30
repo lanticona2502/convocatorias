@@ -1,0 +1,56 @@
+name: Convocatorias diarias
+
+on:
+  schedule:
+    # 08:00 en Lima (UTC-5) = 13:00 UTC
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: convocatorias
+  cancel-in-progress: false
+
+jobs:
+  consolidar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Crear carpetas de datos
+        run: mkdir -p data log
+
+      # La base se guarda en la caché con una clave nueva en cada ejecución.
+      # Al iniciar, se restaura la más reciente.
+      - name: Restaurar base de datos
+        uses: actions/cache@v4
+        with:
+          path: data/convocatorias.db
+          key: convocatorias-db-${{ github.run_id }}
+          restore-keys: |
+            convocatorias-db-
+
+      - name: Ejecutar el proceso
+        run: python convocatorias.py
+
+      # Los artefactos se borran solos a los 7 días.
+      - name: Guardar Excel y logs (7 días)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: convocatorias-${{ github.run_id }}
+          path: |
+            data/convocatorias_*.xlsx
+            log/
+          retention-days: 7
+          if-no-files-found: warn
