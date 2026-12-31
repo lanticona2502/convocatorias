@@ -44,6 +44,14 @@ DB_PATH = BASE_DIR / CONFIG["db_file"]
 
 # Momento de inicio de la ejecución (hora de la zona configurada, en Lima con TZ=America/Lima).
 MOMENTO = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+AHORA = dt.datetime.strptime(MOMENTO, "%Y%m%d_%H%M%S").isoformat(sep=" ", timespec="seconds")
+
+
+def ventana_diaria():
+    """Ofertas detectadas entre la misma hora del día anterior y la de esta ejecución (AAAA-MM-DD HH:MM:SS)."""
+    fin = dt.datetime.strptime(AHORA, "%Y-%m-%d %H:%M:%S")
+    inicio = fin - dt.timedelta(days=1)
+    return inicio.isoformat(sep=" ", timespec="seconds"), AHORA
 
 
 def excel_del_dia(today):
@@ -717,7 +725,7 @@ def upsert_offer(conn, offer_id, url, data, today):
              last_seen = excluded.last_seen,
              valid_through = excluded.valid_through,
              data = excluded.data""",
-        (offer_id, url, today, today, data.get("vigente_hasta", ""), json.dumps(data, ensure_ascii=False)),
+        (offer_id, url, AHORA, AHORA, data.get("vigente_hasta", ""), json.dumps(data, ensure_ascii=False)),
     )
 
 
@@ -754,10 +762,11 @@ def link_cell(cell, alias, target):
 
 
 def export_excel(conn, today, destino, solo_nuevas=False):
-    """Escribe el Excel de ofertas en 'destino'. Con solo_nuevas, solo las detectadas hoy (first_seen)."""
+    """Escribe el Excel de ofertas en 'destino'. Con solo_nuevas, solo las detectadas en la ventana diaria."""
     rows, excluidas, pendientes = [], [], []
+    inicio, fin = ventana_diaria()
     for offer_id, url, first_seen, data_json in conn.execute("SELECT id, url, first_seen, data FROM offers"):
-        if solo_nuevas and (first_seen or "")[:10] != today:
+        if solo_nuevas and not (inicio <= (first_seen or "") <= fin):
             continue
         d = json.loads(data_json)
         d["id"] = offer_id

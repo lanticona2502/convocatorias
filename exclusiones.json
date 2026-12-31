@@ -1,6 +1,11 @@
 {
   "descripcion": "Bitácora de exclusiones. Una oferta se excluye si su título contiene alguno de estos términos y NO contiene ningún término de interés (config.json > terminos_interes). Agrega aquí los términos nuevos; se aplican en la siguiente ejecución. Los términos se comparan sin tildes y en minúsculas.",
   "terminos_fuertes": [
+    "oficinista",
+    "redes y comunicaciones",
+    "tecnico de ingenieria y mantenimiento",
+    "rol mecanico",
+    "asistente administrativo",
     "registral",
     "riesgos financier",
     "riesgos operacional",
