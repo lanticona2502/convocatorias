@@ -753,8 +753,8 @@ def link_cell(cell, alias, target):
     cell.font = LINK_FONT
 
 
-def export_excel(conn, today, ruta, solo_nuevas=False):
-    """Escribe el Excel de ofertas en 'ruta'. Con solo_nuevas, solo las detectadas hoy (first_seen)."""
+def export_excel(conn, today, destino, solo_nuevas=False):
+    """Escribe el Excel de ofertas en 'destino'. Con solo_nuevas, solo las detectadas hoy (first_seen)."""
     rows, excluidas, pendientes = [], [], []
     for offer_id, url, first_seen, data_json in conn.execute("SELECT id, url, first_seen, data FROM offers"):
         if solo_nuevas and (first_seen or "")[:10] != today:
@@ -824,7 +824,7 @@ def export_excel(conn, today, ruta, solo_nuevas=False):
     for row in conn.execute("SELECT fecha, descubiertas, procesadas, nuevas, errores FROM runs ORDER BY id DESC LIMIT 100"):
         wl.append(list(row))
 
-    wb.save(ruta)
+    wb.save(destino)
     return len(rows)
 
 
