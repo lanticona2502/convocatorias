@@ -41,6 +41,9 @@ jobs:
             convocatorias-db-
 
       - name: Ejecutar el proceso
+        env:
+          # Las fechas (nombres de archivo, "hoy", vigencias) se calculan en hora de Lima, no en UTC.
+          TZ: America/Lima
         run: python convocatorias.py
 
       # Los artefactos se borran solos a los 7 días.

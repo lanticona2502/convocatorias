@@ -41,9 +41,16 @@ OUT_DIR = BASE_DIR / CONFIG["output_dir"]
 DB_PATH = BASE_DIR / CONFIG["db_file"]
 
 
+
+# Momento de inicio de la ejecución (hora de la zona configurada, en Lima con TZ=America/Lima).
+MOMENTO = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
+
+
 def excel_del_dia(today):
-    """Excel completo de una fecha: data/convocatorias_AAAA-MM-DD.xlsx (no se sobrescribe el del día anterior)."""
-    return OUT_DIR / f"convocatorias_{today}.xlsx"
+    """Excel de la ejecución: data/Convocatorias_AAAAMMDD_HHMMSS.xlsx (solo ofertas nuevas del día)."""
+    return OUT_DIR / f"Convocatorias_{MOMENTO}.xlsx"
+
+
 LOG_DIR = BASE_DIR / "log"
 LOG_FILE = None
 
@@ -746,9 +753,12 @@ def link_cell(cell, alias, target):
     cell.font = LINK_FONT
 
 
-def export_excel(conn, today):
+def export_excel(conn, today, ruta, solo_nuevas=False):
+    """Escribe el Excel de ofertas en 'ruta'. Con solo_nuevas, solo las detectadas hoy (first_seen)."""
     rows, excluidas, pendientes = [], [], []
-    for offer_id, url, data_json in conn.execute("SELECT id, url, data FROM offers"):
+    for offer_id, url, first_seen, data_json in conn.execute("SELECT id, url, first_seen, data FROM offers"):
+        if solo_nuevas and (first_seen or "")[:10] != today:
+            continue
         d = json.loads(data_json)
         d["id"] = offer_id
         d["url"] = url
@@ -814,8 +824,15 @@ def export_excel(conn, today):
     for row in conn.execute("SELECT fecha, descubiertas, procesadas, nuevas, errores FROM runs ORDER BY id DESC LIMIT 100"):
         wl.append(list(row))
 
-    wb.save(excel_del_dia(today))
+    wb.save(ruta)
     return len(rows)
+
+
+def exportar_excel_todo(conn, today):
+    """Dos archivos: el completo (acumulado, nombre fijo) y el del día (solo ofertas nuevas hoy)."""
+    total = export_excel(conn, today, OUT_DIR / "convocatorias_completo.xlsx")
+    export_excel(conn, today, excel_del_dia(today), solo_nuevas=True)
+    return total
 
 
 def es_seleccionada(d, first_seen, today):
@@ -1033,10 +1050,10 @@ def _ejecutar(args):
                  (today, len(discovered), len(pendientes), nuevas, errores))
     conn.commit()
 
-    total = export_excel(conn, today)
+    total = exportar_excel_todo(conn, today)
     seleccion = exportar_seleccion(conn, today)
     conn.close()
-    log(f"Selección (config.json > seleccion): {seleccion} ofertas en convocatorias_seleccion_{today}.xlsx")
+    log(f"Selección (config.json > seleccion): {seleccion} ofertas en Convocatorias_seleccion_{MOMENTO}.xlsx")
     log(f"Listo. Excluidas por bitácora en esta ejecución: {excluidas}. Con error: {errores}. "
         f"Incompletas (bases sin descargar): {incompletas}. Ofertas en Excel: {total}. Excel: {excel_del_dia(today)}")
 
@@ -1071,7 +1088,7 @@ def exportar_seleccion(conn, today):
         table = Table(displayName="Seleccion", ref=ref)
         table.tableStyleInfo = TableStyleInfo(name="TableStyleMedium2", showRowStripes=True)
         ws.add_table(table)
-    wb.save(OUT_DIR / f"convocatorias_seleccion_{today}.xlsx")
+    wb.save(OUT_DIR / f"Convocatorias_seleccion_{MOMENTO}.xlsx")
     return len(rows)
 
 
@@ -1114,10 +1131,10 @@ def reclasificar():
         d.pop("materias_especialidades", None)
         conn.execute("UPDATE offers SET data = ? WHERE id = ?", (json.dumps(d, ensure_ascii=False), offer_id))
     conn.commit()
-    total = export_excel(conn, today)
+    total = exportar_excel_todo(conn, today)
     seleccion = exportar_seleccion(conn, today)
     conn.close()
-    log(f"Selección: {seleccion} ofertas. Reclasificado. Ofertas en Excel: {total}. Excel: {excel_del_dia(today)}")
+    log(f"Selección:{seleccion} ofertas. Reclasificado. Ofertas en Excel: {total}. Excel: {excel_del_dia(today)}")
 
 
 if __name__ == "__main__":
