@@ -761,14 +761,22 @@ def link_cell(cell, alias, target):
     cell.font = LINK_FONT
 
 
+def en_ventana(d, first_seen, inicio, fin):
+    """Con fecha de publicación con hora, manda esa fecha. Sin ella, manda la detección: solo entra si es nueva en la ventana."""
+    pub = (d.get("fecha_publicacion") or "").replace("T", " ")
+    if len(pub) >= 16:
+        return inicio <= pub[:19] <= fin
+    return inicio <= (first_seen or "") <= fin
+
+
 def export_excel(conn, today, destino, solo_nuevas=False):
     """Escribe el Excel de ofertas en 'destino'. Con solo_nuevas, solo las detectadas en la ventana diaria."""
     rows, excluidas, pendientes = [], [], []
     inicio, fin = ventana_diaria()
     for offer_id, url, first_seen, data_json in conn.execute("SELECT id, url, first_seen, data FROM offers"):
-        if solo_nuevas and not (inicio <= (first_seen or "") <= fin):
-            continue
         d = json.loads(data_json)
+        if solo_nuevas and not en_ventana(d, first_seen, inicio, fin):
+            continue
         d["id"] = offer_id
         d["url"] = url
         d["estado"] = estado(d.get("vigente_hasta"), today)
